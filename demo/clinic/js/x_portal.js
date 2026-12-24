@@ -69,7 +69,7 @@ ACT.reqbook=id=>{const r=S.requests[id];let p=P(r.patientId)||reqMatch(r);const 
 ACT.reqno=id=>{const r=S.requests[id];formDlg({title:'Decline request',rows:[{id:'why',label:'Reason (for your records)',ph:'e.g. not accepting new patients; sent to walk-in'}],saveLabel:'Decline',onSave:v=>{save('requests',{...r,status:'declined',why:v.why,doneAt:Date.now()});toast('Declined')}})};
 
 /* ---------- reminders ---------- */
-const REMIND_TPL='Hi {first}, this is a reminder of your {type} with {provider} on {day} at {time} at {clinic}. To change it, call {phone}.';
+const REMIND_TPL='Hi {first}, this is a reminder of your appointment on {day} at {time} at {clinic}. To change it, call {phone}.';
 const remindText=a=>{const p=P(a.patientId)||{},pr=PR(a.providerId)||{};return(S.cfg.remindTpl||REMIND_TPL).replace(/\{(\w+)\}/g,(m,k)=>({first:p.first||'',type:AT(a.type)[1].toLowerCase(),provider:pr.name||'your provider',day:fmtDay(a.date),time:ampm(a.start),clinic:S.cfg.name,phone:S.cfg.phone||'',link:videoFor(a)}[k]??m))+(a.type==='virtual'&&videoFor(a)?` Join here: ${videoFor(a)}`:'')};
 const rmList=()=>{const to=addDays(today(),num(SEG.rmd||1));return list('appts').filter(a=>a.date>today()&&a.date<=to&&['booked','confirmed'].includes(a.status)&&a.remind!==false)};
 ACT.rmcopy=async id=>{if(await copyText(remindText(S.appts[id])))save('appts',{...S.appts[id],remindedAt:Date.now()})};
@@ -118,7 +118,7 @@ $('kiosk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(
   kDraw()});
 
 /* ---------- setup: reminders and kiosk ---------- */
-xtab('setup','rmd','Reminders & kiosk',el=>{const c=S.cfg;el.innerHTML=`<div class="card"><h3>Reminder wording</h3><p class="note">Fields: {first} {type} {provider} {day} {time} {clinic} {phone}. Keep it short: no diagnoses or reasons for visit.</p><textarea id="st-rtpl" rows="3">${esc(c.remindTpl||REMIND_TPL)}</textarea>
+xtab('setup','rmd','Reminders & kiosk',el=>{const c=S.cfg;el.innerHTML=`<div class="card"><h3>Reminder wording</h3><p class="note">Fields: {first} {type} {provider} {day} {time} {clinic} {phone}. Keep it short: no diagnoses or reasons for visit. Texts and email are not private, so {type} and {provider} are left out by default; a visit type or a specialist's name can reveal a condition.</p><textarea id="st-rtpl" rows="3">${esc(c.remindTpl||REMIND_TPL)}</textarea>
   <h3 style="margin-top:14px">Kiosk</h3><div class="grid g2"><div><label for="st-kpin">Staff PIN to exit the kiosk</label><input id="st-kpin" inputmode="numeric" value="${esc(c.kioskPin||'')}" placeholder="e.g. 4821"></div><div><label class="ck" style="margin-top:26px"><input type="checkbox" id="st-kmh" ${c.modeMh?'checked':''}> Ask PHQ-9 and GAD-7 at every check-in</label></div></div>
   <p class="note">Without a PIN, anyone can leave the kiosk. The kiosk shows a patient only their own appointment time and details after they enter their last name and birth date.</p><button class="btn p" data-a="rmdsave">Save</button></div>`},()=>can('setup'));
 ACT.rmdsave=()=>{saveCfg({remindTpl:$('st-rtpl').value.trim()||REMIND_TPL,kioskPin:$('st-kpin').value.trim(),modeMh:$('st-kmh').checked});toast('Saved')};
