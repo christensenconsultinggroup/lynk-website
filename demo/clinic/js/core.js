@@ -26,7 +26,7 @@ const ACT={};/* global click actions: data-a="name" data-id="..." */
 const SEG={};/* sub-tab state per view */
 
 /* ---------- store ---------- */
-const COLS=['patients','providers','appts','notes','meds','rxs','labs','refs','claims','payments','fees','pharmacies','inbox','tasks','imms','audit','links','docs','requests','shifts','scores','queue','signatures','selfaudits','regdocs','files','uxtodo','crmLeads','crmAccts','crmCtcs','crmDeals','crmActs','crmSeqs','crmCamps'];
+const COLS=['soplogs','patients','providers','appts','notes','meds','rxs','labs','refs','claims','payments','fees','pharmacies','inbox','tasks','imms','audit','links','docs','requests','shifts','scores','queue','signatures','selfaudits','regdocs','files','uxtodo','crmLeads','crmAccts','crmCtcs','crmDeals','crmActs','crmSeqs','crmCamps'];
 const S={cfg:{...(window.LYNK_DESKTOP?{name:'Your clinic',addr:'',phone:'',fax:''}:{name:'Riverside Family Health',addr:'210 River Road',phone:'555-0142',fax:'555-0143'}),region:'CA',prov:'ON',tax:0,slot:15,dayStart:'08:30',dayEnd:'17:00',payer:'Provincial plan'}};
 for(const c of COLS)S[c]={};
 let db=null,dl=null,usr=null,ai=null,assets=null;

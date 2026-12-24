@@ -24,7 +24,7 @@ const ACT={};/* global click actions: data-a="name" data-id="..." */
 const SEG={};/* sub-tab state per view */
 
 /* ---------- store ---------- */
-const COLS=['patients','drugs','prescribers','rxs','stores','staff','facilities','ledger','audit','orders','claims','services','msgs','requests','ix','lots','oat','doses','recipes','compounds','appts','clinics','erx','renewals','cmsg','refdb','vitals','plans','vax','assess','products','sales','returns','pricing','tasks','handover','temps','shifts','clock','incidents','licences','suppliers','employees','timeoff','todo','inbox','outbox','signatures','selfaudits','regdocs','files','crmLeads','crmAccts','crmCtcs','crmDeals','crmActs','crmSeqs','crmCamps'];
+const COLS=['patients','drugs','prescribers','rxs','stores','staff','facilities','ledger','audit','orders','claims','services','msgs','requests','ix','lots','oat','doses','recipes','compounds','appts','clinics','erx','renewals','cmsg','refdb','vitals','plans','vax','assess','products','sales','returns','pricing','tasks','handover','temps','soplogs','shifts','clock','incidents','licences','suppliers','employees','timeoff','todo','inbox','outbox','signatures','selfaudits','regdocs','files','crmLeads','crmAccts','crmCtcs','crmDeals','crmActs','crmSeqs','crmCamps'];
 const S={cfg:{...(window.LYNK_DESKTOP?{name:'Your pharmacy',addr:'',phone:'',fax:''}:{name:'Main Street Pharmacy',addr:'123 Main Street',phone:'555-0100',fax:'555-0199'}),rph:'RPh',fee:12.99,mk:8,size:'4x2.5',lblFmt:'pdf',lblLang:'en',svc:null,unpicked:10,cover:21,lead:3,missRule:3,tax:13,ptsPer:10,redeemPer:100,fridges:['Vaccine fridge'],dual:false,witness:false}};
 for(const c of COLS)S[c]={};
 let db=null,dl=null,usr=null,ai=null,aiImages=false,assets=null;

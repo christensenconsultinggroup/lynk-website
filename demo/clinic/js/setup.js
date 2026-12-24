@@ -116,6 +116,7 @@ function loadSample(){const T=today(),D=n=>addDays(T,n),now=Date.now();
   save('tasks',{id:uid(),t:now-864e5,text:`Book follow-up for Edith Morrow around ${fmtDate(D(45))}`,role:'front',patientId:pts.morrow.id,due:T,kind:'followup',date:D(45)});
   save('tasks',{id:uid(),t:now-2*864e5,text:'Fax consult notes to cardiology for Robert Fraser',role:'front',patientId:pts.fraser.id,due:D(-1)});
   save('tasks',{id:uid(),t:now,text:'Fridge temperature log and vaccine count',role:'rn',due:T});
+  if(typeof sopSample==='function')sopSample(['K. Moreau RN','L. Singh MOA','Dr. T. Okafor']);
   save('refs',{id:uid(),t:now-40*864e5,date:D(-40),patientId:pts.whit.id,providerId:ok.id,specialty:'Ophthalmology',to:'Riverside Eye Centre',urgency:'routine',reason:'Annual diabetic eye exam.',history:refHistory(pts.whit),status:'sent'});
   save('refs',{id:uid(),t:now-30*864e5,date:D(-30),patientId:pts.fraser.id,providerId:hart.id,specialty:'Cardiology',to:'Lakeshore Cardiology',urgency:'urgent',reason:'New exertional chest tightness with known CAD.',history:refHistory(pts.fraser),status:'booked',apptDate:D(6)});
   save('refs',{id:uid(),t:now-45*864e5,date:D(-45),patientId:pts.morrow.id,providerId:ok.id,specialty:'Physiotherapy',to:'Riverside Physio',urgency:'soon',reason:'Knee osteoarthritis and falls risk.',status:'seen',consult:'Balance program started, 6 sessions.'});

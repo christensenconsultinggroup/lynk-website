@@ -75,3 +75,20 @@ loadSample=function(){_loadSample();const T=today(),D=n=>addDays(T,n),now=Date.n
   if(tod[1])save('appts',{...tod[1],status:'room',room:'r2',roomAt:now-6*60000});
   const v=list('appts').find(a=>a.date>=T&&a.type==='virtual');if(!v&&tod[3])save('appts',{...tod[3],type:'virtual'});
   const c=list('claims').filter(c=>c.payer==='plan'&&c.status==='paid')[0];if(c)save('claims',{...list('claims').filter(x=>x.payer==='plan')[1]||c,status:'rejected',reason:'Health number not eligible on service date'})};
+
+/* SOP logs and calendar (js/lynk-soplog.js): cleaning and infection control, vaccine fridge, sterilization, emergency kit, pest control, calibration and security */
+window.SOPLOG_KINDS={
+  clean:{label:'Cleaning & infection control',short:'Cleaning',one:'cleaning',freq:1,areas:['Exam rooms','Procedure room','Waiting room','Washrooms','Specimen and lab area'],
+    f:[{id:'task',label:'Task',type:'select',options:['Between-patient wipe-down','End-of-day clean','Weekly deep clean','Spill / body fluid clean-up','Sharps and biohazard removal']},{id:'agent',label:'Disinfectant',ph:'e.g. accelerated hydrogen peroxide wipes'}]},
+  temp:{label:'Vaccine fridge temperature',short:'Fridge temp',one:'fridge temperature',freq:1,areasFn:()=>(S.cfg.fridges&&S.cfg.fridges.length?S.cfg.fridges:['Vaccine fridge']),note:'Safe range 2 to 8 °C. A reading outside it is saved as a problem: record what was done with the vaccines.',
+    f:[{id:'cur',label:'Current (°C)',type:'number',unit:' °C'},{id:'min',label:'Minimum since reset (°C)',type:'number',short:'min ',unit:' °C'},{id:'max',label:'Maximum since reset (°C)',type:'number',short:'max ',unit:' °C'}],
+    check:v=>![v.cur,v.min,v.max].some(x=>x!==''&&x!=null&&(num(x)<2||num(x)>8))},
+  steril:{label:'Sterilization (autoclave)',short:'Autoclave',one:'sterilization check',freq:7,areas:['Autoclave spore test','Autoclave cycle printout review'],
+    f:[{id:'load',label:'Load / cycle no.'},{id:'ind',label:'Indicator result',type:'select',options:['Pass','Fail']}],check:v=>v.ind!=='Fail'},
+  emerg:{label:'Emergency kit & oxygen',short:'Emergency kit',one:'emergency kit check',freq:30,areas:['Emergency cart','Epinephrine and anaphylaxis kit','Oxygen tank','AED'],f:[{id:'detail',label:'What was checked',ph:'Expiry dates, pressure, pads, battery'}]},
+  pest:{label:'Pest control',short:'Pest control',one:'pest control check',freq:30,areas:['Waiting room','Storage room','Kitchen / staff room','Entrances'],
+    f:[{id:'finding',label:'Finding',type:'select',options:['No activity','Activity found','Station damaged or missing']},{id:'tech',label:'Contractor / technician'}],check:v=>v.finding==='No activity'},
+  calib:{label:'Calibration & maintenance',short:'Calibration',one:'calibration or maintenance',freq:365,areas:['Blood pressure monitors','Scales','Thermometers','ECG machine','Autoclave service','Spirometer'],
+    f:[{id:'type',label:'Type',type:'select',options:['Calibration','Verification','Preventive maintenance','Repair']},{id:'cert',label:'Certificate / work order no.',short:'cert '}]},
+  sec:{label:'Security',short:'Security',one:'security check',freq:7,areas:['Alarm test','Records room and drug cupboard locks','CCTV check','Doors and windows'],f:[{id:'detail',label:'What was checked'}]}};
+xtab('today','sop','SOP logs & calendar',el=>renderSopLogs(el));
