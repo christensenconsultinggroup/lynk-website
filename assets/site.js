@@ -17,6 +17,19 @@ const LYNK = {
   // For open downloads instead, paste a PUBLIC release address, e.g. 'https://github.com/YOUR-GITHUB-NAME/lynk-desktop/releases/latest',
   // or upload the installer files into this website's downloads/ folder and write 'downloads/'.
   desktopUrl: 'https://github.com/YOUR-GITHUB-NAME/lynk-desktop/releases/latest',
+  // Stripe Payment Links: used while appUrl above is still 'https://app.YOURDOMAIN.com' (no Lynk Cloud server yet).
+  // Make each link in Stripe (Product catalogue, then Payment Links) and paste it next to its plan. A plan left empty
+  // shows "Ask us" instead. Monthly plans: 'product.plan'. Yearly plans (optional): 'product.plan.year'.
+  // Desktop licences: 'product.desktop'. After a customer pays, Stripe emails you; you then set up their account
+  // or send their desktop licence key (made with the licence tool on your computer).
+  payLinks: {
+    'supply.starter': '', 'supply.growth': '', 'supply.pro': '',
+    'books.starter': '', 'books.plus': '', 'books.pro': '', 'books.firm': '',
+    'pharmacy.essentials': '', 'pharmacy.professional': '',
+    'clinic.solo': '', 'clinic.practice': '', 'clinic.group': '',
+    'sign.solo': '', 'sign.team': '', 'sign.business': '',
+    'supply.desktop': '', 'books.desktop': '', 'pharmacy.desktop': '', 'clinic.desktop': '', 'sign.desktop': ''
+  },
   // Where the contact form sends to.
   email: 'hello@lynkhealth.example',
   // Annual billing: how many months are free when paying for a year up front.
@@ -134,7 +147,27 @@ for (const a of $$('[data-desk]')) {
   else a.href = file ? base + '/' + file : base + '/';
 }
 for (const a of $$('[data-signin-show]')) { if (appReady()) a.href = LYNK.appUrl + '/account/#login'; else a.href = 'index.html#contact'; }
-for (const a of $$('[data-trial]')) { if (appReady()) a.href = LYNK.appUrl + '/account/#signup'; else a.href = 'index.html#contact'; }
+/* No server yet: "Start free trial" opens the free demos instead, and plan buttons use the Stripe Payment Links */
+const payLink = k => { const L = LYNK.payLinks || {}; return (ST.bill === 'year' && L[k + '.year']) || L[k] || ''; };
+const openNew = a => { a.target = '_blank'; a.rel = 'noopener'; };
+for (const a of $$('[data-trial]')) {
+  if (appReady()) { a.href = LYNK.appUrl + '/account/#signup'; continue; }
+  if (a.closest('.card.price')) continue; // plan cards are set in wireBuy()
+  const demoBeside = a.parentElement && a.parentElement.querySelector('[data-demo]');
+  if (demoBeside) { a.href = 'pricing.html#' + demoBeside.dataset.demo; a.textContent = 'See prices'; continue; }
+  a.href = 'index.html#try'; if (a.textContent.trim()) a.textContent = /free trial/i.test(a.textContent) ? 'Try the free demo' : a.textContent;
+}
+function wireBuy() {
+  if (appReady()) return;
+  for (const a of $$('.card.price [data-trial]')) {
+    const el = a.closest('.card.price').querySelector('[data-price]'); if (!el) continue;
+    const key = el.dataset.price, url = payLink(key), demo = 'demo/' + key.split('.')[0] + '/';
+    if (url) { a.href = url; openNew(a); a.textContent = 'Buy now'; }
+    else { a.href = 'index.html#contact'; a.removeAttribute('target'); a.textContent = 'Ask us'; }
+    let d = a.nextElementSibling; if (!d || !d.matches('.demo-link')) { d = document.createElement('a'); d.className = 'demo-link'; d.textContent = 'or try the free demo'; d.style.cssText = 'display:block;text-align:center;margin-top:8px;font-size:.9em'; a.after(d); }
+    d.href = demo; openNew(d);
+  }
+}
 for (const a of $$('[data-signin]')) { if (appReady()) a.href = LYNK.appUrl + '/account/#login'; else a.hidden = true; }
 for (const a of $$('[data-mail]')) { a.href = 'mailto:' + LYNK.email; if (!a.children.length) a.textContent = LYNK.email; }
 $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
@@ -169,6 +202,7 @@ function drawPrices() {
   }
   for (const el of $$('[data-desktop]')) drawDesktop(el);
   if (window.drawCalc) drawCalc();
+  wireBuy();
 }
 /* "Pick 3": three product and plan menus, priced live with the 3-product discount */
 function drawPick3(el) {
@@ -194,13 +228,13 @@ for (const el of $$('[data-pick3]')) el.addEventListener('change', () => drawPic
 
 /* desktop licence table: one-time price, optional updates, and the 3- and 5-year cost next to the matching cloud plan */
 /* buying a desktop licence happens on Lynk Cloud's download page (Stripe checkout, then the download link) */
-const buyUrl = p => LYNK.appUrl.replace(/\/$/, '') + '/download/?buy=' + p;
-for (const a of $$('[data-buydesk]')) a.href = buyUrl(a.dataset.buydesk);
+const buyUrl = p => appReady() ? LYNK.appUrl.replace(/\/$/, '') + '/download/?buy=' + p : (payLink(p + '.desktop') || 'index.html#contact');
+for (const a of $$('[data-buydesk]')) { a.href = buyUrl(a.dataset.buydesk); if (!appReady() && /^https?:/.test(a.href) && !a.href.startsWith(location.origin)) openNew(a); }
 const pack = (once, y) => Math.round(once * DESKTOP.packs[y] / 10) * 10;
 function drawDesktop(el) {
   $('tbody', el).innerHTML = ['supply', 'books', 'pharmacy', 'clinic', 'sign'].map(p => {
     const d = DESKTOP[p], once = d[ST.cur], cloud5 = PRICES[p][d.like][ST.cur] * 60;
-    return `<tr><th scope="row">${NAMES[p]} Desktop<small>like ${TIER_NAMES[p][d.like]}, per computer</small></th><td><b>${money(once)}</b><small>once · 1 year of updates</small></td><td>${money(pack(once, 3))}</td><td>${money(pack(once, 5))}</td><td>${money(pack(once, 10))}</td><td>${money(cloud5)}<small>5 years of cloud</small></td><td><a class="btn t sm" href="${buyUrl(p)}">Buy</a></td></tr>`;
+    return `<tr><th scope="row">${NAMES[p]} Desktop<small>like ${TIER_NAMES[p][d.like]}, per computer</small></th><td><b>${money(once)}</b><small>once · 1 year of updates</small></td><td>${money(pack(once, 3))}</td><td>${money(pack(once, 5))}</td><td>${money(pack(once, 10))}</td><td>${money(cloud5)}<small>5 years of cloud</small></td><td><a class="btn t sm" href="${buyUrl(p)}"${/^https/.test(buyUrl(p)) && !appReady() ? ' target="_blank" rel="noopener"' : ''}>${appReady() || payLink(p + '.desktop') ? 'Buy' : 'Ask us'}</a></td></tr>`;
   }).join('');
 }
 
