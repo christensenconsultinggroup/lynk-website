@@ -1,7 +1,7 @@
 /* Routing, header, rendering and platform connection */
 const VIEWS={data:(...a)=>renderImportData(...a),plan:(...a)=>renderPlan(...a),staff:(...a)=>renderSsStaff(...a),comm:(...a)=>renderSsComm(...a),hours:(...a)=>renderSsHours(...a),stubs:(...a)=>renderSsStubs(...a),quotes:renderQuotesView,credits:renderCreditsView,home:renderHome,approvals:renderApprovals,inv:renderInv,moves:renderMoves,prices:renderPrices,whs:renderWhs,counts:renderCounts,buy:renderBuy,vendors:renderVendors,sell:renderSell,customers:renderCustomers,ship:renderShip,quality:renderQuality,recalls:renderRecalls,temps:renderTemps,sops:renderSops,ctl:renderCtl,ar:renderAR,ap:renderAP,bank:renderBank,ledger:renderLedger,reports:renderReports,setup:renderSetup};
 const SUPV=['inv','moves','prices','whs','counts','buy','vendors','sell','customers','ship','quality','recalls','temps','sops','ctl'],BKV=['ar','ap','bank','ledger'];
-const NAV_OK={setup:()=>can('setup')||!list('items').length,quality:()=>!isPh(),sops:()=>!isPh()};
+const NAV_OK={setup:()=>can('setup')||!list('items').length,quality:()=>!isPh()};
 const navOk=k=>(!SUPV.includes(k)||modOn('supply'))&&(!BKV.includes(k)||modOn('books'))&&(!NAV_OK[k]||NAV_OK[k]());
 const ALIAS={items:'inv',stock:'inv'};const route=()=>{let h=location.hash.slice(1);h=ALIAS[h]||h;return h in VIEWS&&navOk(h)?h:'home'};
 function badge(id,n,hot){const e=$(id);if(!e)return;e.hidden=!n;e.textContent=n;e.classList.toggle('hot',!!hot)}
