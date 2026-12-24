@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review and sign · Lynk Sign</title>
+<style>
+:root{color-scheme:light;--ink:#14263a;--mute:#5b6b7a;--line:#dfe6ec;--pr:#0d7a73;--bg:#f3f6f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#0d5961;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px}
+header b{font-size:17px}header small{display:block;color:#bfe3df;font-size:13px}
+main{max-width:900px;margin:0 auto;padding:18px 14px 120px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}
+.mute{color:var(--mute)}.err{color:#b42318;min-height:1.4em;margin:8px 0 0}.ok{color:#0b7a3e;font-weight:600}
+button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.p{background:var(--pr);border-color:var(--pr);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #34d1bf;outline-offset:2px}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;border:1px solid #c7d2dc;border-radius:10px;padding:10px 12px}
+label.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0}label.ck input{width:20px;height:20px;margin-top:2px}
+details{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(10,30,50,.06)}
+.page{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px rgba(10,30,50,.12);max-width:100%}
+.page canvas{display:block;width:100%;height:auto}
+.f{position:absolute;border:2px dashed #b54708;background:rgba(255,196,0,.18);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7a3306;cursor:pointer;overflow:hidden}
+.f.done{border-style:solid;border-color:#0d7a73;background:rgba(13,122,115,.06)}
+.f img{max-width:100%;max-height:100%}.f input[type=text]{border:0;background:transparent;padding:0 4px;font-size:12px;height:100%;border-radius:0}
+.f input[type=checkbox]{width:80%;height:80%;margin:0}
+.f.flash{animation:fl 1s}@keyframes fl{50%{box-shadow:0 0 0 6px rgba(52,209,191,.6)}}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);box-shadow:0 24px 70px rgba(10,30,50,.35)}
+dialog::backdrop{background:rgba(10,25,40,.45)}dialog form{padding:18px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{min-height:36px;padding:6px 12px}.tabs button[aria-pressed=true]{background:#e6f4f2;border-color:var(--pr);color:#0d5961;font-weight:600}
+#pad{width:100%;height:160px;border:1px solid #c7d2dc;border-radius:10px;touch-action:none;background:#fff}
+.code{font:600 18px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.5px}
+@media (prefers-reduced-motion:reduce){.f.flash{animation:none}}
+</style>
+</head>
+<body>
+<header><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M14 12v30h18M27 26v8q0 8 8 8t8-8v-8m0 0v26q0 7-6 7" fill="none" stroke="#0d5961" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="h-org">Lynk Sign</b><small>Secure signing link</small></div></header>
+<main id="m"><div class="card"><p class="mute">Opening your document…</p></div></main>
+<dialog id="sd" aria-labelledby="sd-h"><form method="dialog" id="sd-f">
+  <h2 id="sd-h">Adopt your signature</h2>
+  <label for="sd-n">Full name</label><input type="text" id="sd-n" autocomplete="name">
+  <div class="tabs" role="group" aria-label="How to sign"><button type="button" data-m="draw" aria-pressed="true">Draw</button><button type="button" data-m="type" aria-pressed="false">Type</button></div>
+  <canvas id="pad" aria-label="Draw your signature here"></canvas>
+  <p class="mute" id="sd-hint" style="margin:6px 0 0;font-size:14px">Draw with your finger, a pen or the mouse.</p>
+  <p class="err" id="sd-err" role="alert"></p>
+  <div class="row"><button type="submit" class="p" id="sd-ok">Adopt and sign</button><button type="button" id="sd-clr">Clear</button><button type="button" id="sd-x">Cancel</button></div>
+</form></dialog>
+<dialog id="dd" aria-labelledby="dd-h"><form method="dialog" id="dd-f"><h2 id="dd-h">Decline to sign</h2><label for="dd-w">Tell the sender why (optional)</label><textarea id="dd-w" rows="3"></textarea><p class="err" id="dd-err" role="alert"></p><div class="row"><button type="submit" class="p">Decline</button><button type="button" id="dd-x">Cancel</button></div></form></dialog>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/guest.js"></script>
+</body>
+</html>

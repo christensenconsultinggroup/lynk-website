@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d5961"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clinic"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Lynk Clinic EMR</title>
+<meta name="claude:search" content="An electronic medical record for a family practice clinic: appointment scheduling, patient charts with SOAP visit notes, problems, allergies, vitals and immunizations, prescribing with allergy and interaction checks, lab orders and results, referrals, billing claims and patient invoices, reports, an AI assistant, and a link that sends prescriptions to a partner pharmacy system. Like a practice management system or EHR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="vendor/webfonts/webfonts.css" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="emr.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <button type="button" class="menu" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ffffff"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" transform="translate(9 6) scale(.42)"><path d="M16 10 V80 H74" stroke="#0d5961"/><path d="M56 40 V62 Q56 80 74 80 Q92 80 92 62 V40 M92 40 V100 Q92 116 76 116" stroke="#14263a"/></g></svg>
+    <div><b id="cl-name">Clinic</b><br><small id="cl-sub">Clinic EMR</small></div>
+    <span class="sp"></span>
+    <div class="tools"><button type="button" class="hb wide" id="hd-search" title="Find a patient (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Find patient</span><kbd>Ctrl K</kbd></button><button type="button" class="hb ai" id="hd-ai" title="Ask Claude (Ctrl+J)" aria-label="Ask Claude"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask Claude</span></button></div>
+    <select id="role-sel" aria-label="Your role" title="Screen layout for this role"></select>
+    <select id="me-sel" aria-label="Signed-in provider" title="Provider you are working as"></select>
+    <span class="status" id="sync">Connecting…</span>
+  </div>
+</header>
+<div class="shell">
+<aside id="side" aria-label="Main menu"><nav id="nav"><div class="ng"><h4>Clinic day</h4><a href="#today"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span><span class="nb" id="nb-today" hidden></span></a><a href="#schedule"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Schedule</span><span class="nb" id="nb-schedule" hidden></span></a><a href="#inbox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg><span>Inbox &amp; tasks</span><span class="nb" id="nb-inbox" hidden></span></a></div><div class="ng"><h4>Patients</h4><a href="#patients"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Patients</span><span class="nb" id="nb-patients" hidden></span></a><a href="#chart"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span>Open chart</span><span class="nb" id="nb-chart" hidden></span></a><a href="#portal"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM4 22a8 8 0 0 1 16 0M18 8h4M20 6v4"/></svg><span>Patient portal</span><span class="nb" id="nb-portal" hidden></span></a></div><div class="ng"><h4>Clinical</h4><a href="#rx"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7a4 4 0 0 1 0 8H6zM6 3v18M11 11l8 10M19 11l-8 10"/></svg><span>Prescriptions</span><span class="nb" id="nb-rx" hidden></span></a><a href="#labs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L15 8V2M8 2h8M7 14h10"/></svg><span>Labs &amp; results</span><span class="nb" id="nb-labs" hidden></span></a><a href="#referrals"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Referrals</span><span class="nb" id="nb-referrals" hidden></span></a><a href="#forms"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><span>Forms &amp; documents</span><span class="nb" id="nb-forms" hidden></span></a></div><div class="ng"><h4>Business</h4><a href="#billing"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Billing</span><span class="nb" id="nb-billing" hidden></span></a><a href="#reports"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg><span>Reports</span><span class="nb" id="nb-reports" hidden></span></a></div><div class="ng"><h4>Connect</h4><a href="#pharmacy"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v6h6v4h-6v6h-4v-6H4V8h6z"/></svg><span>Pharmacy link</span><span class="nb" id="nb-pharmacy" hidden></span></a></div><div class="ng"><h4>Sales &amp; marketing</h4><a href="#crm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>CRM &amp; leads</span><span class="nb" id="nb-crm" hidden></span></a><a href="#mail"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email &amp; texts</span></a></div><div class="ng"><h4>Manage</h4><a href="#setup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span><span class="nb" id="nb-setup" hidden></span></a></div></nav></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="content">
+<div class="banner" id="banner"></div>
+<main>
+<section id="v-mail" hidden><div class="head"><div><h1>Email &amp; texts</h1><p>Bulk email and text messages. Email with PDF, Word and Excel files: statements, invoices, purchase orders, pay stubs, hours, schedules, commissions and marketing</p></div><span class="sp"></span><button class="btn p" data-a="lmnew">+ Bulk email</button></div><div id="mail-body"></div></section><section id="v-crm" hidden><div class="head"><div><h1 id="crm-h1">CRM &amp; leads</h1><p id="crm-sub">Leads, deals, follow-ups and sequences</p></div><span class="sp"></span><button class="btn" data-a="crmimport">Import leads (CSV)</button><button class="btn" data-a="crmdeal">+ Deal</button><button class="btn p" data-a="crmlead">+ Lead</button></div><div class="seg" id="crm-seg" data-seg="crm"></div><div id="crm-body"></div></section>
+<section id="v-today" hidden>
+  <div class="head"><div><h1 id="today-h1">Today</h1><p id="today-sub"></p></div><span class="sp"></span><button class="btn" data-a="daysheet">Day sheet (PDF)</button><button class="btn p" data-a="book">+ Book appointment</button></div>
+  <div class="seg" id="today-seg" data-seg="today"></div>
+  <div id="today-body"></div>
+</section>
+<section id="v-schedule" hidden>
+  <div class="head"><div><h1 id="schedule-h1">Schedule</h1><p id="schedule-sub"></p></div><span class="sp"></span><button class="btn sm" data-a="schprev" aria-label="Previous">‹</button><input type="date" id="sch-date" style="width:auto"><button class="btn sm" data-a="schnext" aria-label="Next">›</button><button class="btn" data-a="schtoday">Today</button><button class="btn p" data-a="book">+ Book</button></div>
+  <div class="seg" id="schedule-seg" data-seg="schedule"></div>
+  <div id="schedule-body"></div>
+</section>
+<section id="v-inbox" hidden>
+  <div class="head"><div><h1 id="inbox-h1">Inbox &amp; tasks</h1><p id="inbox-sub"></p></div><span class="sp"></span><button class="btn" data-a="tasknew">+ Task</button><button class="btn p" data-a="msgnew">+ Message</button></div>
+  <div class="seg" id="inbox-seg" data-seg="inbox"></div>
+  <div id="inbox-body"></div>
+</section>
+<section id="v-patients" hidden>
+  <div class="head"><div><h1 id="patients-h1">Patients</h1><p id="patients-sub"></p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="chart">Print labels</button><input id="pt-q" class="search" type="search" placeholder="Search name, health number, phone" aria-label="Search patients"><button class="btn" data-a="ptexport">Export</button><button class="btn p" data-a="ptnew">+ New patient</button></div>
+  <div class="seg" id="patients-seg" data-seg="patients"></div>
+  <div id="patients-body"></div>
+</section>
+<section id="v-chart" hidden>
+  <div class="head"><div><h1 id="chart-h1">Chart</h1><p id="chart-sub"></p></div></div>
+  <div class="seg" id="chart-seg" data-seg="chart"></div>
+  <div id="chart-body"></div>
+</section>
+<section id="v-rx" hidden>
+  <div class="head"><div><h1 id="rx-h1">Prescriptions</h1><p id="rx-sub"></p></div><span class="sp"></span><button class="btn p" data-a="rxnew">+ New prescription</button></div>
+  <div class="seg" id="rx-seg" data-seg="rx"></div>
+  <div id="rx-body"></div>
+</section>
+<section id="v-labs" hidden>
+  <div class="head"><div><h1 id="labs-h1">Labs &amp; results</h1><p id="labs-sub"></p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="spec">Print labels</button><button class="btn" data-a="labresult">Enter results</button><button class="btn p" data-a="labnew">+ Order labs</button></div>
+  <div class="seg" id="labs-seg" data-seg="labs"></div>
+  <div id="labs-body"></div>
+</section>
+<section id="v-referrals" hidden>
+  <div class="head"><div><h1 id="referrals-h1">Referrals</h1><p id="referrals-sub"></p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="ref">Print labels</button><button class="btn p" data-a="refnew">+ New referral</button></div>
+  <div class="seg" id="referrals-seg" data-seg="referrals"></div>
+  <div id="referrals-body"></div>
+</section>
+<section id="v-billing" hidden>
+  <div class="head"><div><h1 id="billing-h1">Billing</h1><p id="billing-sub"></p></div><span class="sp"></span><button class="btn" data-a="invnew">+ Patient invoice</button><button class="btn p" data-a="claimnew">+ New claim</button></div>
+  <div class="seg" id="billing-seg" data-seg="billing"></div>
+  <div id="billing-body"></div>
+</section>
+<section id="v-reports" hidden>
+  <div class="head"><div><h1 id="reports-h1">Reports</h1><p id="reports-sub"></p></div><span class="sp"></span><select id="rp-range" style="width:auto" aria-label="Date range"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></div>
+  <div class="seg" id="reports-seg" data-seg="reports"></div>
+  <div id="reports-body"></div>
+</section>
+<section id="v-pharmacy" hidden>
+  <div class="head"><div><h1 id="pharmacy-h1">Pharmacy link</h1><p id="pharmacy-sub"></p></div></div>
+  <div class="seg" id="pharmacy-seg" data-seg="pharmacy"></div>
+  <div id="pharmacy-body"></div>
+</section>
+<section id="v-portal" hidden>
+  <div class="head"><div><h1 id="portal-h1">Patient portal</h1><p id="portal-sub"></p></div><span class="sp"></span><button class="btn" data-a="kiosk">Open check-in kiosk</button><button class="btn p" data-a="reqnew">+ Booking request</button></div>
+  <div class="seg" id="portal-seg" data-seg="portal"></div>
+  <div id="portal-body"></div>
+</section>
+<section id="v-forms" hidden>
+  <div class="head"><div><h1 id="forms-h1">Forms &amp; documents</h1><p id="forms-sub"></p></div><span class="sp"></span><button class="btn" data-a="docin">+ Incoming document or fax</button><button class="btn p" data-a="formnew">+ New form or letter</button></div>
+  <div class="seg" id="forms-seg" data-seg="forms"></div>
+  <div id="forms-body"></div>
+</section>
+<section id="v-setup" hidden>
+  <div class="head"><div><h1 id="setup-h1">Setup</h1><p id="setup-sub"></p></div></div>
+  <div class="seg" id="setup-seg" data-seg="setup"></div>
+  <div id="setup-body"></div>
+</section>
+
+</main>
+</div>
+</div>
+<dialog id="dlg-f"><form id="f-form" novalidate><div class="dh"><h2 id="f-h"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="db grid" id="f-b"></div><div class="df" id="f-f"></div></form></dialog>
+<dialog id="dlg-ok"><div class="dh"><h2 id="ok-h">Are you sure?</h2></div><div class="db" id="ok-b"></div><div class="df"><button class="btn" id="ok-no">Cancel</button><button class="btn d" id="ok-yes">Confirm</button></div></dialog>
+<dialog id="dlg-qk" class="qk" aria-label="Find a patient"><div class="qkh"><input id="qk-in" type="search" placeholder="Patient name, health number, phone or date of birth" aria-label="Find a patient" autocomplete="off"></div><ul id="qk-list" role="listbox"></ul></dialog>
+<div id="kiosk" hidden></div>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<datalist id="drug-list"></datalist><datalist id="icd-list"></datalist>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/inpage.js"></script>
+<script src="js/core.js"></script><script src="js/lynk-locale.js"></script>
+<script src="js/data.js"></script>
+<script src="js/patients.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/rx.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/inbox.js"></script>
+<script src="js/billing.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/link.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/x_scribe.js"></script>
+<script src="js/x_portal.js"></script>
+<script src="js/x_docs.js"></script>
+<script src="js/x_practice.js"></script>
+<script src="js/x_specialty.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/lynk-import.js"></script>
+<script src="js/imp-emr.js"></script>
+<script src="js/lynk-sig.js"></script>
+<script src="js/main.js"></script>
+<script src="js/lynk-dash.js"></script>
+<script src="js/dash-app.js"></script>
+<script src="js/lynk-team.js"></script>
+<script src="js/lynk-paytax.js"></script>
+<script src="js/lynk-labels.js"></script>
+<script src="js/lbl-app.js"></script>
+<script src="js/spec-ship.js"></script>
+<script src="js/lynk-crm.js"></script><script src="js/lynk-mail.js"></script><script src="js/lynk-mobile.js"></script>
+<script src="js/team-app.js"></script>
+<script src="js/x_sig.js"></script>
+<script src="js/lynk-docs.js"></script><script src="js/lynk-tplsets.js"></script><script src="js/lynk-select.js"></script>
+<script src="js/tpl-app.js"></script>
+<script src="js/lynk-tpl.js"></script>
+<script src="js/lynk-export.js"></script><script src="js/lynk-sort.js"></script><script src="js/lynk-hubs.js"></script><script src="js/lynk-people.js"></script>
+<script src="js/lynk-integrations.js"></script>
+<script src="js/lynk-selfaudit.js"></script>
+<script src="js/lynk-preview.js"></script>
+<script src="js/lynk-ux.js"></script>
+<script src="js/lynk-desktop.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#nr-form input,#nr-form select,#nr-form textarea,#st-form input,#st-form select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

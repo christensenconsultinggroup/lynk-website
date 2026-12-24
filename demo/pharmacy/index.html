@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d5961"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pharmacy"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Lynk Pharmacy</title>
+<meta name="claude:search" content="A pharmacy management and dispensing system with a drug reference database, insight reports by medication category, appointment and refill scheduling, methadone/OAT dosing, compounding, lot and expiry tracking, recalls, and a partner clinic portal for e-prescriptions and renewals, dose and kidney checks, vitals charts, vaccinations, pharmacist prescribing, a front-store point of sale with loyalty points, fridge temperature logs, staff scheduling and time clock, narcotic reconciliation an error and near-miss log, a morning huddle screen, UPC barcode scanning anywhere with Rx bag barcodes, insurance and health card details with card photos and expiry warnings, per-store colour themes with dark mode, quick search and keyboard shortcuts, undo, sortable tables, and CSV and PDF import and export for every record type. Staff enter prescriptions with sig codes or by reading a scanned prescription with AI, run allergy and interaction checks, verify, fill with barcode product checks, do a final check, print vial labels, check out patients, and manage deliveries, blister packs, care homes, pharmacist services, controlled drug registers, stock across stores, wholesaler orders, claims and audit logs. Looks like a clean blue-and-white pharmacy workstation with a workflow board, similar to retail pharmacy software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="vendor/webfonts/webfonts.css" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <button type="button" class="menu" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ffffff"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" transform="translate(9 6) scale(.42)"><path d="M16 10 V80 H74" stroke="#0b4f8a"/><path d="M56 40 V62 Q56 80 74 80 Q92 80 92 62 V40 M92 40 V100 Q92 116 76 116" stroke="#14263a"/></g></svg>
+    <div><b id="ph-name">Pharmacy</b><br><small id="ph-sub">Dispensary workstation</small></div>
+    <span class="sp"></span>
+    <div class="tools"><button type="button" class="hb wide" id="hd-search" title="Quick search (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button><button type="button" class="hb" id="hd-scan" title="Scan a barcode (F2)" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button><button type="button" class="hb" id="hd-display" title="Display: colours, dark mode, text size" aria-label="Display settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 10.7C22 5.9 17.5 2 12 2z"/></svg></button><button type="button" class="hb ai" id="hd-ai" title="Ask Claude (Ctrl+J)" aria-label="Ask Claude"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask Claude</span></button><button type="button" class="hb" id="hd-todo" title="To-do &amp; messages" aria-label="To-do"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bc" hidden></span></button><button type="button" class="hb" id="hd-help" title="Help (F1)" aria-label="Help"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg></button><button type="button" class="hb" id="hd-keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button></div>
+    <select id="store-sel" aria-label="Store you are working in" hidden></select>
+    <span class="status" id="role"></span>
+    <span class="status" id="sync">Connecting…</span>
+    <claude-share></claude-share>
+  </div>
+</header>
+<div class="shell">
+<aside id="side" aria-label="Main menu"><nav id="nav"><div class="ng"><h4>Dispensing</h4><a href="#todo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span>To-do</span></a><a href="#today"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></a><a href="#workflow"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg><span>Workflow</span></a><a href="#new-rx"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>New prescription</span></a><a href="#counter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v10H3zM7 10V6h10v4"/></svg><span>Counter & pickup</span></a><a href="#pos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H7"/></svg><span>Front store</span></a></div><div class="ng"><h4>Patients</h4><a href="#patients"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-1.7-5-4-5.7"/></svg><span>Patients</span></a><a href="#care"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Patient care</span></a><a href="#schedule"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></a><a href="#programs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span>Programs</span></a><a href="#services"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span>Pharmacist services</span></a></div><div class="ng"><h4>Stock</h4><a href="#inventory"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span></a><a href="#ordering"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1zM14 9h4l4 4v3h-8"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg><span>Ordering</span></a><a href="#drugdb"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg><span>Drug database</span></a></div><div class="ng"><h4>Partners & billing</h4><a href="#clinics"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 8v4M10 10h4"/></svg><span>Clinics</span></a><a href="#claims"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Claims</span></a></div><div class="ng"><h4>Manage</h4><a href="#reports"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports & insights</span></a><a href="#owner"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Owner dashboard</span></a><a href="#ops"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><span>Operations</span></a><a href="#employees"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><rect x="15" y="9" width="7" height="7" rx="1"/><path d="M15 12h7M18.5 9v-1.5"/></svg><span>Employees</span></a><a href="#setup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a></div><div class="ng"><h4>Sales &amp; marketing</h4><a href="#crm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>CRM &amp; leads</span><span class="nb" id="nb-crm" hidden></span></a><a href="#mail"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email &amp; texts</span></a></div><div class="ng"><h4>Clinic</h4><a href="#portal" data-clinic><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg><span>Clinic portal</span></a></div></nav></aside>
+<div class="content">
+<div class="trainbar" id="train-bar" hidden role="status"><b>Training mode</b> · practice records only, nothing is saved <button type="button" class="btn sm" data-a="training">Leave training</button></div>
+<div class="banner" id="banner"></div>
+<main>
+
+<section id="v-mail" hidden><div class="head"><div><h1>Email &amp; texts</h1><p>Bulk email and text messages. Email with PDF, Word and Excel files: statements, invoices, purchase orders, pay stubs, hours, schedules, commissions and marketing</p></div><span class="sp"></span><button class="btn p" data-a="lmnew">+ Bulk email</button></div><div id="mail-body"></div></section><section id="v-crm" hidden><div class="head"><div><h1 id="crm-h1">CRM &amp; leads</h1><p id="crm-sub">Leads, deals, follow-ups and sequences</p></div><span class="sp"></span><button class="btn" data-a="crmimport">Import leads (CSV)</button><button class="btn" data-a="crmdeal">+ Deal</button><button class="btn p" data-a="crmlead">+ Lead</button></div><div class="seg" id="crm-seg" data-seg="crm"></div><div id="crm-body"></div></section>
+<section id="v-owner" hidden>
+  <div class="head"><div><h1>Owner dashboard</h1><p id="ow-sub"></p></div></div>
+  <div id="ow-body"></div>
+</section>
+<section id="v-kiosk" hidden><div id="kiosk-body"></div></section>
+<section id="v-today" hidden>
+  <div class="head"><div><h1>Today</h1><p id="td-date"></p></div><span class="sp"></span><button class="btn" data-a="eod">Close the day</button><button class="btn" id="td-pdf">Save huddle sheet (PDF)</button><button class="btn p" id="td-print">Print labels to fill</button></div>
+  <div class="stats" id="td-stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
+  <div class="hgrid" id="td-body"></div>
+</section>
+
+<section id="v-workflow" hidden>
+  <div class="head">
+    <div><h1>Prescription workflow</h1><p id="wf-date"></p></div>
+    <span class="sp"></span>
+    <input id="wf-q" class="search" type="search" placeholder="Search Rx #, patient, drug" aria-label="Search the workflow">
+    <button class="btn" data-a="batchrefill">Batch refills</button>
+    <button class="btn" id="wf-myq" aria-pressed="false" title="Alt+M">My queue</button>
+    <button class="btn" data-a="wfexp">Export</button>
+    <button class="btn" id="wf-print">Print labels to fill</button>
+    <a class="btn p" href="#new-rx" style="text-decoration:none;display:flex;align-items:center">+ New Rx</a>
+  </div>
+  <div class="stats" id="wf-stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <div class="board" id="board"></div>
+  <div id="wf-hold"></div>
+</section>
+
+<section id="v-new-rx" hidden>
+  <div class="head"><div><h1>New prescription</h1><p>Type a sig code like <b>1 PO BID X10D</b>, or let AI read a scanned or faxed prescription.</p></div></div>
+  <form class="nr" id="nr-form" autocomplete="off">
+    <div class="grid">
+      <div class="card grid">
+        <h3>Prescription image</h3>
+        <div><label for="nr-scan">Scan, fax or photo (optional, kept with the Rx)</label><input id="nr-scan" type="file" accept="image/*"></div>
+        <div id="nr-scanprev"></div>
+        <div class="ai" id="nr-aibox" hidden><button type="button" class="btn p" id="nr-ai" disabled>Read with AI</button><p class="note" id="nr-ai-out" style="margin:8px 0 0"></p></div>
+      </div>
+      <div class="card grid">
+        <h3>Patient</h3>
+        <div class="pick">
+          <label for="nr-pt">Find patient</label>
+          <input id="nr-pt" placeholder="Name, phone or health card #">
+          <ul class="sugg" id="nr-pt-s"></ul>
+          <input type="hidden" id="nr-pid">
+          <div class="chosen" id="nr-pt-c"></div>
+        </div>
+      </div>
+      <div class="card grid">
+        <h3>Medication</h3>
+        <div class="pick">
+          <label for="nr-dr">Find drug</label>
+          <input id="nr-dr" placeholder="Name or DIN">
+          <ul class="sugg" id="nr-dr-s"></ul>
+          <input type="hidden" id="nr-did">
+          <div class="chosen" id="nr-dr-c"></div>
+        </div>
+        <div class="grid g2">
+          <div><label for="nr-sig">Sig code</label><input id="nr-sig" placeholder="1 PO BID"></div>
+          <div><label for="nr-pr">Prescriber</label><select id="nr-pr"></select></div>
+        </div>
+        <div><label for="nr-dir">Label directions</label><textarea id="nr-dir" placeholder="Expanded from the sig code; edit freely"></textarea></div>
+        <div class="grid g4">
+          <div><label for="nr-qty">Quantity</label><input id="nr-qty" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="nr-days">Days supply</label><input id="nr-days" type="number" min="0" inputmode="numeric"></div>
+          <div><label for="nr-ref">Refills</label><input id="nr-ref" type="number" min="0" value="0" inputmode="numeric"></div>
+          <div><label for="nr-date">Written</label><input id="nr-date" type="date"></div>
+        </div>
+        <div><label for="nr-note">Notes for pharmacist</label><input id="nr-note" placeholder="Optional"></div>
+        <div class="row"><label class="ck"><input type="checkbox" id="nr-wait"> Patient is waiting</label><label class="ck"><input type="checkbox" id="nr-auto"> Auto-refill when due</label><label class="ck"><input type="checkbox" id="nr-nosub"> No substitution (dispense as written)</label><label class="ck"><input type="checkbox" id="nr-xin"> Transferred in from another pharmacy</label></div>
+        <div class="grid g3" id="nr-xin-w" hidden>
+          <div><label for="nr-xph">From pharmacy</label><input id="nr-xph" placeholder="Name and phone"></div>
+          <div><label for="nr-xnum">Their Rx #</label><input id="nr-xnum"></div>
+          <div><label for="nr-xdate">Originally written</label><input id="nr-xdate" type="date"></div>
+        </div>
+        <div class="grid g2">
+          <div><label for="nr-mode">When to fill</label><select id="nr-mode"><option value="queue">Now: send to verify queue</option><option value="hold">Keep on file (hold)</option><option value="future">Fill on a later date</option></select></div>
+          <div id="nr-fillon-w" hidden><label for="nr-fillon">Fill on</label><input id="nr-fillon" type="date"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid stick">
+      <div class="lblbox"><div id="nr-label" style="width:100%"></div></div>
+      <div class="card"><h3 style="margin-bottom:6px">Checks</h3><div id="nr-dur" class="mute">Pick a patient and drug to run allergy and interaction checks.</div></div>
+      <div class="card"><h3 style="margin-bottom:8px">Price</h3><div id="nr-price" class="price mute">—</div></div>
+      <div class="row"><button class="btn p" type="submit" id="nr-save" style="flex:1">Save to verify queue</button><button class="btn" type="button" id="nr-clear">Clear</button></div>
+    </div>
+  </form>
+</section>
+
+<section id="v-counter" hidden>
+  <div class="head"><div><h1>Counter</h1><p>Pickups, deliveries, patient messages and refill requests.</p></div></div>
+  <div class="seg" id="ct-seg" data-seg="ct" role="tablist"></div>
+  <div id="ct-body"></div>
+</section>
+
+<section id="v-patients" hidden>
+  <div class="head"><div><h1>Patients</h1><p id="pt-count"></p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="pat">Print labels</button>
+    <input id="pt-q" class="search" type="search" placeholder="Search name, phone, health card" aria-label="Search patients">
+    <button class="btn" data-a="import" data-id="patients">Import</button><button class="btn p" id="pt-add">+ Add patient</button></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Name</th><th>Date of birth</th><th>Phone</th><th>Plans</th><th>Allergies</th><th>Rx</th><th>Account</th></tr></thead><tbody id="pt-list"></tbody></table></div>
+</section>
+
+<section id="v-programs" hidden>
+  <div class="head"><div><h1>Programs</h1><p>Compliance packs and care homes, methadone and other opioid agonist therapy, and compounding.</p></div></div>
+  <div class="seg" id="pg-seg" data-seg="pg" role="tablist"></div>
+  <div id="pg-pack">
+  <div class="head"><div><h2>Compliance packaging</h2><p>Weekly blister packs and administration records for community and care-home patients.</p></div><span class="sp"></span>
+    <div><label for="pk-fac">Show</label><select id="pk-fac"></select></div>
+    <div><label for="pk-start">Week starting</label><input id="pk-start" type="date"></div>
+    <button class="btn" id="pk-mar" style="align-self:flex-end">MARs for list</button><button class="btn p" id="pk-week" style="align-self:flex-end">Pack sheets for list</button></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Patient</th><th>In pack</th><th>Next pack</th><th></th></tr></thead><tbody id="pk-list"></tbody></table></div>
+  <div class="head" style="margin-top:28px"><div><h2>Care facilities</h2></div><span class="sp"></span><button class="btn" id="fac-add">+ Add facility</button></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Name</th><th>Address</th><th>Phone</th><th>Pack day</th><th>Patients</th></tr></thead><tbody id="fac-list"></tbody></table></div>
+  </div>
+  <div id="pg-body"></div>
+</section>
+
+<section id="v-care" hidden>
+  <div class="head"><div><h1>Patient care</h1><p>Charts, vitals and labs, care plans, vaccinations, pharmacist prescribing and outreach.</p></div></div>
+  <div class="seg" id="cr-seg" data-seg="cr" role="tablist"></div>
+  <div id="cr-body"></div>
+</section>
+
+<section id="v-pos" hidden>
+  <div class="head"><div><h1>Front store</h1><p>Sell front-store items and prescriptions together, with loyalty points and account balances.</p></div></div>
+  <div class="seg" id="ps-seg" data-seg="ps" role="tablist"></div>
+  <div id="ps-body"></div>
+</section>
+
+<section id="v-todo" hidden>
+  <div class="head"><div><h1>To-do &amp; messages</h1><p>What each pharmacist and technician needs to do next, staff messages and email alerts.</p></div></div>
+  <div class="seg" id="td2-seg" data-seg="td" role="tablist"></div>
+  <div id="td2-body"></div>
+</section>
+<section id="v-employees" hidden>
+  <div class="head"><div><h1>Employees</h1><p id="em-sub"></p></div></div>
+  <div class="seg" id="em-seg" data-seg="em" role="tablist"></div>
+  <div id="em-body"></div>
+</section>
+<section id="v-ops" hidden>
+  <div class="head"><div><h1>Operations</h1><p>Tasks, handover, fridge temperatures, staff schedule and compliance.</p></div></div>
+  <div class="seg" id="op-seg" data-seg="op" role="tablist"></div>
+  <div id="op-body"></div>
+</section>
+
+<section id="v-schedule" hidden>
+  <div class="head"><div><h1>Schedule</h1><p>Appointments, refill run-outs and patient reminders.</p></div><span class="sp"></span><button class="btn p" id="sc-add">+ Book appointment</button></div>
+  <div class="seg" id="sc-seg" data-seg="sc" role="tablist"></div>
+  <div id="sc-body"></div>
+</section>
+
+<section id="v-drugdb" hidden>
+  <div class="head"><div><h1>Drug database</h1><p id="db-count"></p></div><span class="sp"></span>
+    <input id="db-q" class="search" type="search" placeholder="Search generic, brand, class or use" aria-label="Search the drug database">
+    <select id="db-cat" aria-label="Category"><option value="">All categories</option></select>
+    <button class="btn p" id="db-add">+ Custom entry</button></div>
+  <div class="sim">Reference summary for workflow support: built into this app and not a licensed clinical database. Confirm doses and interactions against the official product monograph.</div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Drug</th><th>Class</th><th>Category</th><th>Strengths</th><th>Your stock</th></tr></thead><tbody id="db-list"></tbody></table></div>
+</section>
+
+<section id="v-clinics" hidden>
+  <div class="head"><div><h1>Partner clinics</h1><p>E-prescriptions, renewal requests and messages with the clinics you work with.</p></div></div>
+  <div class="seg" id="ck-seg" data-seg="ck" role="tablist"></div>
+  <div id="ck-body"></div>
+  <div id="ck-ps" hidden>
+    <div class="head"><div></div><span class="sp"></span><button class="btn" data-a="import" data-id="prescribers">Import</button><button class="btn p" id="ps-add">+ Add prescriber</button></div>
+    <div class="tw scroll"><table class="stack"><thead><tr><th>Name</th><th>Licence #</th><th>Clinic</th><th>Phone</th><th>Fax</th></tr></thead><tbody id="ps-list"></tbody></table></div>
+  </div>
+</section>
+
+<section id="v-portal" hidden>
+  <div class="head"><div><h1 id="cp-h">Clinic portal</h1><p id="cp-sub"></p></div><span class="sp"></span><button class="btn" id="cp-exit" hidden>Leave preview</button></div>
+  <div class="seg" id="cp-seg" data-seg="cp" role="tablist"></div>
+  <div id="cp-body"></div>
+</section>
+
+<section id="v-services" hidden>
+  <div class="head"><div><h1>Pharmacist services</h1><p>Medication reviews, vaccines, minor ailments and renewals, documented and ready to bill.</p></div><span class="sp"></span>
+    <input id="sv-q" class="search" type="search" placeholder="Search service or patient" aria-label="Search services"><button class="btn p" id="sv-add">+ Record service</button></div>
+  <div class="stats" id="sv-stats"></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Date</th><th>Patient</th><th>Service</th><th>Fee</th><th>Pharmacist</th><th>Billing</th></tr></thead><tbody id="sv-list"></tbody></table></div>
+</section>
+
+<section id="v-ordering" hidden>
+  <div class="head"><div><h1>Ordering</h1><p class="sub" id="or-sub">Wholesaler orders, reorder schedule and receiving</p></div><span class="sp"></span><button class="btn" data-a="supplier">+ Supplier</button><button class="btn p" data-a="ordall">Build orders due today</button></div>
+  <div class="seg" id="or-seg" data-seg="or" role="tablist"></div>
+  <div id="or-body"></div>
+</section>
+<section id="v-inventory" hidden>
+  <div class="head"><div><h1>Inventory</h1></div><span class="sp"></span><button class="btn" data-a="labels" data-id="shelf">Print labels</button>
+    <input id="in-q" class="search" type="search" placeholder="Search name, DIN, barcode, maker" aria-label="Search drugs"><button class="btn p" id="in-add">+ Add drug</button></div>
+  <div class="seg" id="in-seg" data-seg="in" role="tablist"></div>
+  <div id="in-body"></div>
+</section>
+
+
+<section id="v-claims" hidden>
+  <div class="head"><div><h1>Claims</h1><p>Third-party billing, coordination of benefits, rejections and reversals.</p></div><span class="sp"></span>
+    <div><label for="cl-date">Day</label><input id="cl-date" type="date"></div><button class="btn" id="cl-csv" style="align-self:flex-end">Export day (CSV)</button></div>
+  <div class="sim">Simulator: claims are decided inside this app and are not sent to any insurer. Connecting to the real claims networks requires certification and an agreement with each network.</div>
+  <div class="stats" id="cl-stats"></div>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-bottom:10px">Paid by plan</h3><div class="bars" id="cl-payers"></div></div>
+  <div class="tw scroll"><table class="stack"><thead><tr><th>Time</th><th>Rx</th><th>Patient</th><th>Payer</th><th>Submitted</th><th>Paid</th><th>Result</th><th></th></tr></thead><tbody id="cl-list"></tbody></table></div>
+</section>
+
+<section id="v-reports" hidden>
+  <div class="head"><div><h1>Reports</h1></div><span class="sp"></span><input id="rp-q" class="search" type="search" placeholder="Filter the audit log" aria-label="Filter the audit log" hidden></div>
+  <div class="seg" id="rp-seg" data-seg="rp" role="tablist"></div>
+  <div id="rp-body"></div>
+</section>
+
+<section id="v-setup" hidden>
+  <div class="head"><div><h1>Setup</h1></div></div>
+  <div class="seg" id="st-seg" data-seg="st" role="tablist"></div>
+  <div id="st-pharm">
+  <form class="card grid" id="st-form" style="max-width:860px">
+    <h3>Main store</h3>
+    <div class="grid g3">
+      <div><label for="st-name">Pharmacy name</label><input id="st-name"></div>
+      <div><label for="st-phone">Phone</label><input id="st-phone"></div>
+      <div><label for="st-fax">Fax</label><input id="st-fax"></div>
+    </div>
+    <div><label for="st-addr">Address</label><input id="st-addr"></div>
+    <div class="grid g3">
+      <div><label for="st-rph">Default pharmacist initials</label><input id="st-rph"></div>
+      <div><label for="st-fee">Dispensing fee ($)</label><input id="st-fee" type="number" step="0.01" min="0"></div>
+      <div><label for="st-mk">Markup (%)</label><input id="st-mk" type="number" step="0.1" min="0"></div>
+    </div>
+    <div class="grid g2">
+      <div><label for="st-size">Label size</label><select id="st-size"><option value="4x2.5">4 × 2.5 in</option><option value="3.5x2">3.5 × 2 in</option><option value="3x2">3 × 2 in</option></select></div>
+      <div><label for="st-lblFmt">Label output</label><select id="st-lblFmt"><option value="pdf">PDF (any printer)</option><option value="zpl">Zebra printer file (ZPL)</option></select></div>
+    </div>
+    <div class="grid g3">
+      <div><label for="st-lblLang">Label language</label><select id="st-lblLang"><option value="en">English</option><option value="fr">French</option><option value="bi">Bilingual (English + French)</option></select></div>
+      <div><label for="st-unpicked">Unpicked alert after (days)</label><input id="st-unpicked" type="number" min="1"></div>
+      <div><label for="st-missRule">OAT missed doses before alert</label><input id="st-missRule" type="number" min="1"></div>
+    </div>
+    <div class="grid g2">
+      <div><label for="st-cover">Reorder: days of stock to keep</label><input id="st-cover" type="number" min="1"></div>
+      <div><label for="st-lead">Reorder: supplier lead time (days)</label><input id="st-lead" type="number" min="0"></div>
+    </div>
+    <div class="grid g3">
+      <div><label for="st-tax">Sales tax on taxable items (%)</label><input id="st-tax" type="number" step="0.01" min="0"></div>
+      <div><label for="st-ptsPer">Loyalty points per $1 (front store)</label><input id="st-ptsPer" type="number" min="0"></div>
+      <div><label for="st-redeemPer">Points needed for $1 off</label><input id="st-redeemPer" type="number" min="1"></div>
+    </div>
+    <div class="row"><button class="btn p" type="submit">Save setup</button></div>
+  </form>
+  </div>
+  <div id="st-body"></div>
+</section>
+</main>
+</div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<dialog id="dlg-rx"><div class="dh"><h2 id="rx-h">Rx</h2><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="rx-b"></div><div class="df" id="rx-f"></div></dialog>
+<dialog id="dlg-f"><form id="f-form" novalidate><div class="dh"><h2 id="f-h"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="db grid" id="f-b"></div><div class="df" id="f-f"></div></form></dialog>
+<dialog id="dlg-ok"><div class="dh"><h2 id="ok-h">Are you sure?</h2></div><div class="db" id="ok-b"></div><div class="df"><button class="btn" id="ok-no">Cancel</button><button class="btn d" id="ok-yes">Confirm</button></div></dialog>
+<datalist id="plans"><option>Cash</option><option>Provincial plan</option><option>Private insurance</option></datalist>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<div id="undo" class="undo" popover="manual" role="status"><span id="undo-t"></span><button type="button" class="btn sm" id="undo-b">Undo</button></div>
+<div id="flash" class="flash" popover="manual" role="alert"></div>
+<dialog id="dlg-qk" class="qk" aria-label="Quick search"><div class="qkh"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qk-in" type="search" placeholder="Search patients, Rx #, drugs, barcodes, screens…" role="combobox" aria-expanded="true" aria-controls="qk-list" autocomplete="off"><button class="x" data-close aria-label="Close">×</button></div><ul id="qk-list" role="listbox"></ul><p class="note qkf">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
+<dialog id="dlg-scan"><div class="dh"><h2>Scan a barcode</h2><button class="x" data-close aria-label="Close">×</button></div><div class="db"><p class="note" style="margin-top:0">Scan with a USB or Bluetooth scanner, or type the number and press Enter. Works for drugs (UPC or DIN), front-store products and prescription bag labels.</p><label for="sc-in">Barcode</label><div class="row"><input id="sc-in" inputmode="numeric" autocomplete="off" style="flex:1"><button class="btn p" id="sc-go" type="button">Look up</button></div><p class="note" style="margin:6px 0 0">Scanner not typing here? <button type="button" class="linkb" data-a="scansetup">Set up and test your USB or Bluetooth scanner</button></p>
+  <div id="sc-cam" style="margin-top:12px"><label class="btn" style="display:inline-flex;align-items:center;gap:8px;margin:0"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Use the camera<input id="sc-photo" type="file" accept="image/*" capture="environment" hidden></label><p class="note">Takes a photo of the barcode and reads it.</p></div><p class="note" id="sc-msg" aria-live="polite"></p></div></dialog>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/inpage.js"></script>
+<script src="js/core.js"></script><script src="js/lynk-locale.js"></script>
+<script src="js/drugdb.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/claims.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/entry.js"></script>
+<script src="js/people.js"></script>
+<script src="js/care.js"></script>
+<script src="js/counter.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/programs.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/clinics.js"></script>
+<script src="js/clinical.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/barcode.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/io.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/ordering.js"></script>
+<script src="js/today.js"></script>
+<script src="js/plus.js"></script>
+<script src="js/staff.js"></script>
+<script src="js/ptype.js"></script>
+<script src="js/todo.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/emrlink.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/lynk-import.js"></script>
+<script src="js/imp-pharm.js"></script>
+<script src="js/lynk-docs.js"></script><script src="js/lynk-tplsets.js"></script><script src="js/lynk-select.js"></script>
+<script src="js/tpl-app.js"></script>
+<script src="js/lynk-tpl.js"></script>
+<script src="js/lynk-sig.js"></script>
+<script src="js/main.js"></script>
+<script src="js/lynk-dash.js"></script>
+<script src="js/dash-app.js"></script>
+<script src="js/lynk-team.js"></script>
+<script src="js/lynk-paytax.js"></script>
+<script src="js/lynk-labels.js"></script>
+<script src="js/lbl-app.js"></script>
+<script src="js/rx-ship.js"></script>
+<script src="js/lynk-crm.js"></script><script src="js/lynk-mail.js"></script><script src="js/lynk-mobile.js"></script>
+<script src="js/team-app.js"></script>
+<script src="js/lynk-export.js"></script><script src="js/lynk-sort.js"></script><script src="js/lynk-hubs.js"></script><script src="js/lynk-people.js"></script>
+<script src="js/lynk-integrations.js"></script>
+<script src="js/lynk-selfaudit.js"></script>
+<script src="js/lynk-preview.js"></script>
+<script src="js/rx-invoice.js"></script>
+<script src="js/lynk-desktop.js"></script>
+<script src="js/x_sig.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#nr-form input,#nr-form select,#nr-form textarea,#st-form input,#st-form select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

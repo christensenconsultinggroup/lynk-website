@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d5961"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Supply"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Lynk Supply</title>
+<meta name="claude:search" content="Inventory, warehouse, quality and accounting software for pharmaceutical wholesalers, distributors and pharmacies: items with GTIN, DIN and NDC, lots and expiry dates, FEFO allocation, quarantine and QA release, purchase orders with receiving checks, sales orders with licence verification, picking and cold-chain shipping, returns, recalls with lot traceability, temperature monitoring with mean kinetic temperature, deviations, CAPA, change control, SOP training, controlled-substance registers, and double-entry books with invoices, bills, three-way matching, bank reconciliation, sales tax and financial statements, plus 60 reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="vendor/webfonts/webfonts.css" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="emr.css">
+<link rel="stylesheet" href="supply.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <button type="button" class="menu" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ffffff"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" transform="translate(9 6) scale(.42)"><path d="M16 10 V80 H74" stroke="#0d7a73"/><path d="M56 40 V62 Q56 80 74 80 Q92 80 92 62 V40 M92 40 V100 Q92 116 76 116" stroke="#14263a"/></g></svg>
+    <div><b id="cl-name">Company</b><br><small id="cl-sub">Lynk Supply</small></div>
+    <span class="sp"></span>
+    <div class="tools"><button type="button" class="hb wide" id="hd-search" title="Find an item, lot or order (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Find</span><kbd>Ctrl K</kbd></button><button type="button" class="hb ai" id="hd-ai" title="Ask Claude (Ctrl+J)" aria-label="Ask Claude"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask Claude</span></button></div>
+    <select id="role-sel" aria-label="Your role" title="Screen layout for this role"></select>
+    <span class="status" id="sync">Connecting…</span>
+  </div>
+</header>
+<div class="shell">
+<aside id="side" aria-label="Main menu"><nav id="nav"><div class="ng"><h4>Home</h4><a href="#home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Overview</span><span class="nb" id="nb-home" hidden></span></a><a href="#approvals"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Approvals</span><span class="nb" id="nb-approvals" hidden></span></a></div><div class="ng"><h4>Buy</h4><a href="#vendors"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>Vendors</span><span class="nb" id="nb-vendors" hidden></span></a><a href="#buy"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Purchase orders</span><span class="nb" id="nb-buy" hidden></span></a><a href="#supprices"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Supplier prices</span></a><a href="#vcred"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 12h8"/></svg><span>Vendor credits</span></a></div><div class="ng"><h4>Stock</h4><a href="#inv"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span><span class="nb" id="nb-inv" hidden></span></a><a href="#whs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/></svg><span>Locations</span><span class="nb" id="nb-whs" hidden></span></a><a href="#prices"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Price lists</span><span class="nb" id="nb-prices" hidden></span></a></div><div class="ng"><h4>Sell</h4><a href="#customers"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg><span>Customers</span><span class="nb" id="nb-customers" hidden></span></a><a href="#quotes"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h3M8 17h3M14 15l2 2 3-4"/></svg><span>Quotes</span><span class="nb" id="nb-quotes" hidden></span></a><a href="#sell"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Invoices</span><span class="nb" id="nb-sell" hidden></span></a><a href="#ship"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="1"/><path d="M16 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><span>Shipping</span><span class="nb" id="nb-ship" hidden></span></a><a href="#credits"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v8M9 11l3-3 3 3"/></svg><span>Credits</span><span class="nb" id="nb-credits" hidden></span></a></div><div class="ng"><h4>Quality &amp; compliance</h4><a href="#sops"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>SOPs & logs</span><span class="nb" id="nb-sops" hidden></span></a><a href="#temps"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg><span>Temperature</span><span class="nb" id="nb-temps" hidden></span></a><a href="#quality"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Quality</span><span class="nb" id="nb-quality" hidden></span></a><a href="#recalls"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Recalls & trace</span><span class="nb" id="nb-recalls" hidden></span></a><a href="#ctl"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Controlled substances</span><span class="nb" id="nb-ctl" hidden></span></a></div><div class="ng"><h4>Money</h4><a href="#ar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Sales & receivables</span><span class="nb" id="nb-ar" hidden></span></a><a href="#ap"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Purchases & payables</span><span class="nb" id="nb-ap" hidden></span></a><a href="#bank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l9 5H3z"/></svg><span>Banking</span><span class="nb" id="nb-bank" hidden></span></a><a href="#ledger"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Accountant</span><span class="nb" id="nb-ledger" hidden></span></a></div><div class="ng"><h4>People</h4><a href="#staff"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg><span>Employees</span><span class="nb" id="nb-staff" hidden></span></a><a href="#hours"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Schedule</span><span class="nb" id="nb-hours" hidden></span></a></div><div class="ng"><h4>Sales &amp; marketing</h4><a href="#crm"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>CRM &amp; leads</span><span class="nb" id="nb-crm" hidden></span></a><a href="#mail"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email &amp; texts</span></a></div><div class="ng"><h4>Reports</h4><a href="#reports"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21H3V3"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Sales reports</span><span class="nb" id="nb-reports" hidden></span></a><a href="#forecast"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg><span>Forecasting</span></a></div><div class="ng"><h4>Settings</h4><a href="#setup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 19.4 9H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 2z"/></svg><span>Setup</span><span class="nb" id="nb-setup" hidden></span></a><a href="#data"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span>Import data</span><span class="nb" id="nb-data" hidden></span></a><a href="#plan"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Plan & billing</span><span class="nb" id="nb-plan" hidden></span></a></div></nav></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="content">
+<div class="banner" id="banner"></div>
+<main>
+<section id="v-mail" hidden><div class="head"><div><h1>Email &amp; texts</h1><p>Bulk email and text messages. Email with PDF, Word and Excel files: statements, invoices, purchase orders, pay stubs, hours, schedules, commissions and marketing</p></div><span class="sp"></span><button class="btn p" data-a="lmnew">+ Bulk email</button></div><div id="mail-body"></div></section><section id="v-crm" hidden><div class="head"><div><h1 id="crm-h1">CRM &amp; leads</h1><p id="crm-sub">Leads, deals, follow-ups and sequences</p></div><span class="sp"></span><button class="btn" data-a="crmimport">Import leads (CSV)</button><button class="btn" data-a="crmdeal">+ Deal</button><button class="btn p" data-a="crmlead">+ Lead</button></div><div class="seg" id="crm-seg" data-seg="crm"></div><div id="crm-body"></div></section>
+<section id="v-data" hidden>
+  <div class="head"><div><h1 id="data-h1">Import data</h1><p id="data-sub">Bring in customers, vendors, items, stock, balances and employees from other software</p></div><span class="sp"></span></div>
+  <div class="seg" id="data-seg" data-seg="data"></div>
+  <div id="data-body"></div>
+</section>
+<section id="v-plan" hidden>
+  <div class="head"><div><h1 id="plan-h1">Plan & billing</h1><p id="plan-sub">Your plan, usage, add-ons and licence key</p></div><span class="sp"></span></div>
+  <div class="seg" id="plan-seg" data-seg="plan"></div>
+  <div id="plan-body"></div>
+</section>
+<section id="v-staff" hidden>
+  <div class="head"><div><h1 id="staff-h1">Employees</h1><p id="staff-sub">Who works here, their pay, and the customers each rep looks after</p></div><span class="sp"></span><button class="btn p" data-a="ssnew">+ Employee</button></div>
+  <div class="seg" id="staff-top"></div>
+  <div class="seg" id="staff-seg" data-seg="staff" hidden></div>
+  <div id="staff-body"></div>
+</section>
+<section id="v-comm" hidden>
+  <div class="head"><div><h1 id="comm-h1">Employees</h1><p id="comm-sub">Each rep's commission by invoice, whether the customer has paid, and whether the rep has been paid</p></div><span class="sp"></span></div>
+  <div class="seg" id="comm-top"></div>
+  <div class="seg" id="comm-seg" data-seg="comm"></div>
+  <div id="comm-body"></div>
+</section>
+<section id="v-hours" hidden>
+  <div class="head"><div><h1 id="hours-h1">Schedule</h1><p id="hours-sub">Shifts, lunch breaks, holidays, time off and hours worked</p></div><span class="sp"></span></div>
+  <div class="seg" id="hours-seg" data-seg="hours"></div>
+  <div id="hours-body"></div>
+</section>
+<section id="v-stubs" hidden>
+  <div class="head"><div><h1 id="stubs-h1">Employees</h1><p id="stubs-sub">Wages, commission and deductions, and whether each stub has been paid</p></div><span class="sp"></span></div>
+  <div class="seg" id="stubs-top"></div>
+  <div class="seg" id="stubs-seg" data-seg="stubs"></div>
+  <div id="stubs-body"></div>
+</section>
+<section id="v-quotes" hidden>
+  <div class="head"><div><h1 id="quotes-h1">Quotes</h1><p id="quotes-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="quotes-seg" data-seg="quotes"></div>
+  <div id="quotes-body"></div>
+</section>
+<section id="v-credits" hidden>
+  <div class="head"><div><h1 id="credits-h1">Credits</h1><p id="credits-sub">Customer credit notes and vendor credits</p></div><span class="sp"></span></div>
+  <div class="seg" id="credits-seg" data-seg="credits"></div>
+  <div id="credits-body"></div>
+</section>
+<section id="v-home" hidden>
+  <div class="head"><div><h1 id="home-h1">Overview</h1><p id="home-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="home-seg" data-seg="home"></div>
+  <div id="home-body"></div>
+</section>
+<section id="v-approvals" hidden>
+  <div class="head"><div><h1 id="approvals-h1">Approvals</h1><p id="approvals-sub">Purchase orders, invoices and credits held by your approval rules</p></div><span class="sp"></span></div>
+  <div class="seg" id="approvals-seg" data-seg="approvals"></div>
+  <div id="approvals-body"></div>
+</section>
+<section id="v-inv" hidden>
+  <div class="head"><div><h1 id="inv-h1">Inventory</h1><p id="inv-sub">Everything on hand: choose the columns you need</p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="item">Print labels</button><button class="btn" data-a="transfer">Move stock</button><button class="btn" data-a="adjust">Adjust</button><button class="btn p" data-a="itemnew">+ Item</button></div>
+  <div class="seg" id="inv-seg" data-seg="inv"></div>
+  <div id="inv-body"></div>
+</section>
+<section id="v-moves" hidden>
+  <div class="head"><div><h1 id="moves-h1">Movement ledger</h1><p id="moves-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="moves-seg" data-seg="moves"></div>
+  <div id="moves-body"></div>
+</section>
+<section id="v-prices" hidden>
+  <div class="head"><div><h1 id="prices-h1">Price lists</h1><p id="prices-sub"></p></div><span class="sp"></span><button class="btn p" data-a="plnew">+ Price list</button></div>
+  <div class="seg" id="prices-seg" data-seg="prices"></div>
+  <div id="prices-body"></div>
+</section>
+<section id="v-whs" hidden>
+  <div class="head"><div><h1 id="whs-h1">Locations</h1><p id="whs-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="whs-seg" data-seg="whs"></div>
+  <div id="whs-body"></div>
+</section>
+<section id="v-counts" hidden>
+  <div class="head"><div><h1 id="counts-h1">Cycle counts</h1><p id="counts-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="counts-seg" data-seg="counts"></div>
+  <div id="counts-body"></div>
+</section>
+<section id="v-supprices" hidden>
+  <div class="head"><div><h1>Supplier prices</h1><p id="supprices-sub"></p></div></div>
+  <div class="seg" id="supprices-seg" data-seg="supprices"></div>
+  <div id="supprices-body"></div>
+</section>
+<section id="v-vcred" hidden>
+  <div class="head"><div><h1>Vendor credits</h1><p>Credits and refunds your suppliers owe you. Apply them to bills or record a refund.</p></div></div>
+  <div id="vcred-body"></div>
+</section>
+<section id="v-buy" hidden>
+  <div class="head"><div><h1 id="buy-h1">Purchase orders</h1><p id="buy-sub">Draft, approve, send to the vendor, receive</p></div><span class="sp"></span><button class="btn p" data-a="ponew">+ Purchase order</button></div>
+  <div class="seg" id="buy-seg" data-seg="buy"></div>
+  <div id="buy-body"></div>
+</section>
+<section id="v-vendors" hidden>
+  <div class="head"><div><h1 id="vendors-h1">Vendors</h1><p id="vendors-sub">Suppliers and manufacturers, their licences and quality agreements</p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="ven">Print labels</button><button class="btn p" data-a="supnew">+ Vendor</button></div>
+  <div class="seg" id="vendors-seg" data-seg="vendors"></div>
+  <div id="vendors-body"></div>
+</section>
+<section id="v-sell" hidden>
+  <div class="head"><div><h1 id="sell-h1">Invoices</h1><p id="sell-sub">Invoices and credit notes</p></div></div>
+  <div class="seg" id="sell-seg" data-seg="sell"></div>
+  <div id="sell-body"></div>
+</section>
+<section id="v-customers" hidden>
+  <div class="head"><div><h1 id="customers-h1">Customers</h1><p id="customers-sub">Remarks, shipping preferences, licences and quality agreements</p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="cus">Print labels</button><button class="btn p" data-a="cusnew">+ Customer</button></div>
+  <div class="seg" id="customers-seg" data-seg="customers"></div>
+  <div id="customers-body"></div>
+</section>
+<section id="v-ship" hidden>
+  <div class="head"><div><h1 id="ship-h1">Shipping</h1><p id="ship-sub">Inbound purchase orders and outbound shipments</p></div><span class="sp"></span><button class="btn" data-a="labels" data-id="ship">Print labels</button></div>
+  <div class="seg" id="ship-seg" data-seg="ship"></div>
+  <div id="ship-body"></div>
+</section>
+<section id="v-quality" hidden>
+  <div class="head"><div><h1 id="quality-h1">Quality</h1><p id="quality-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="quality-seg" data-seg="quality"></div>
+  <div id="quality-body"></div>
+</section>
+<section id="v-recalls" hidden>
+  <div class="head"><div><h1 id="recalls-h1">Recalls & traceability</h1><p id="recalls-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="recalls-seg" data-seg="recalls"></div>
+  <div id="recalls-body"></div>
+</section>
+<section id="v-temps" hidden>
+  <div class="head"><div><h1 id="temps-h1">Temperature monitoring</h1><p id="temps-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="temps-seg" data-seg="temps"></div>
+  <div id="temps-body"></div>
+</section>
+<section id="v-sops" hidden>
+  <div class="head"><div><h1 id="sops-h1">SOPs & logs</h1><p id="sops-sub">Procedures, cleaning, temperature, pest control, calibration, security and training</p></div><span class="sp"></span></div>
+  <div class="seg" id="sops-seg" data-seg="sops"></div>
+  <div id="sops-body"></div>
+</section>
+<section id="v-ctl" hidden>
+  <div class="head"><div><h1 id="ctl-h1">Controlled substances register</h1><p id="ctl-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="ctl-seg" data-seg="ctl"></div>
+  <div id="ctl-body"></div>
+</section>
+<section id="v-ar" hidden>
+  <div class="head"><div><h1 id="ar-h1">Sales & receivables</h1><p id="ar-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="ar-seg" data-seg="ar"></div>
+  <div id="ar-body"></div>
+</section>
+<section id="v-ap" hidden>
+  <div class="head"><div><h1 id="ap-h1">Purchases & payables</h1><p id="ap-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="ap-seg" data-seg="ap"></div>
+  <div id="ap-body"></div>
+</section>
+<section id="v-bank" hidden>
+  <div class="head"><div><h1 id="bank-h1">Banking</h1><p id="bank-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="bank-seg" data-seg="bank"></div>
+  <div id="bank-body"></div>
+</section>
+<section id="v-ledger" hidden>
+  <div class="head"><div><h1 id="ledger-h1">Accountant</h1><p id="ledger-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="ledger-seg" data-seg="ledger"></div>
+  <div id="ledger-body"></div>
+</section>
+<section id="v-forecast" hidden>
+  <div class="head"><div><h1>Forecasting</h1><p id="forecast-sub"></p></div></div>
+  <div class="seg" id="forecast-seg" data-seg="forecast"></div>
+  <div id="forecast-body"></div>
+</section>
+<section id="v-reports" hidden>
+  <div class="head"><div><h1 id="reports-h1">Reports</h1><p id="reports-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="reports-seg" data-seg="reports"></div>
+  <div id="reports-body"></div>
+</section>
+<section id="v-setup" hidden>
+  <div class="head"><div><h1 id="setup-h1">Setup</h1><p id="setup-sub"></p></div><span class="sp"></span></div>
+  <div class="seg" id="setup-seg" data-seg="setup"></div>
+  <div id="setup-body"></div>
+</section>
+
+</main>
+</div>
+</div>
+<dialog id="dlg-f"><form id="f-form" novalidate><div class="dh"><h2 id="f-h"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="db grid" id="f-b"></div><div class="df" id="f-f"></div></form></dialog>
+<dialog id="dlg-ok"><div class="dh"><h2 id="ok-h">Are you sure?</h2></div><div class="db" id="ok-b"></div><div class="df"><button class="btn" id="ok-no">Cancel</button><button class="btn d" id="ok-yes">Confirm</button></div></dialog>
+<dialog id="dlg-qk" class="qk" aria-label="Find"><div class="qkh"><input id="qk-in" type="search" placeholder="Item, SKU, GTIN, lot, order, customer or supplier" aria-label="Find" autocomplete="off"></div><ul id="qk-list" role="listbox"></ul></dialog>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/inpage.js"></script>
+<script src="js/core.js"></script><script src="js/lynk-locale.js"></script>
+<script src="js/data.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/buy.js"></script><script src="js/lynk-pltable.js"></script><script src="js/sup-prices.js"></script>
+<script src="js/sell.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/quality.js"></script>
+<script src="js/books.js"></script>
+<script src="js/partners.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/quickinv.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/logs.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/home.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/qc.js"></script>
+<script src="js/sup-staff.js"></script>
+<script src="js/sup-sched.js"></script>
+<script src="js/compliance.js"></script>
+<script src="js/qms.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/wms.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/lynk-import.js"></script>
+<script src="js/imp-sb.js"></script>
+<script src="js/tiers.js"></script>
+<script src="js/lynk-sig.js"></script>
+<script src="js/main.js"></script><script src="js/sup-catalog.js"></script><script src="js/sup-menu.js"></script><script src="js/lynk-coltools.js"></script><script src="js/lynk-plio.js"></script>
+<script src="js/sig-sb.js"></script>
+<script src="js/lynk-docs.js"></script><script src="js/lynk-tplsets.js"></script><script src="js/lynk-select.js"></script>
+<script src="js/lynk-export.js"></script><script src="js/lynk-sort.js"></script><script src="js/lynk-hubs.js"></script><script src="js/lynk-people.js"></script>
+<script src="js/lynk-integrations.js"></script>
+<script src="js/lynk-selfaudit.js"></script>
+<script src="js/lynk-preview.js"></script>
+<script src="js/lynk-ux.js"></script>
+<script src="js/lynk-tpl.js"></script>
+<script src="js/lynk-dash.js"></script>
+<script src="js/dash-app.js"></script>
+<script src="js/lynk-team.js"></script>
+<script src="js/lynk-paytax.js"></script>
+<script src="js/lynk-labels.js"></script>
+<script src="js/lbl-app.js"></script>
+<script src="js/lynk-ship.js"></script>
+<script src="js/lynk-customs.js"></script>
+<script src="js/lynk-crm.js"></script><script src="js/lynk-mail.js"></script><script src="js/lynk-mobile.js"></script>
+<script src="js/team-app.js"></script>
+<script src="js/lynk-desktop.js"></script>
+</body>
+</html>
