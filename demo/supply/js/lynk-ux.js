@@ -100,7 +100,8 @@
         if (score) out.push({ col, how, kind, r, score, t: label(col, r) });
       }
     }
-    return out.sort((a, b) => b.score - a.score || String(b.r.date || '').localeCompare(String(a.r.date || ''))).slice(0, 40);
+    const ez = !exact && window.ezFindHits ? window.ezFindHits(q) : [];
+    return ez.concat(out.sort((a, b) => b.score - a.score || String(b.r.date || '').localeCompare(String(a.r.date || ''))).slice(0, 40));
   }
   function open(hit) {
     if (hit.how[0] === '#') { location.hash = hit.how.slice(1); return; }

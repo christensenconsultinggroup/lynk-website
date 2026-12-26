@@ -51,6 +51,7 @@ let QK=[],QKi=0;
 function qkRun(q){q=q.trim().toLowerCase();const out=[];const add=(kind,label,sub,go)=>out.push({kind,label,sub,go});const words=q.split(/\s+/).filter(Boolean);const hit=s=>words.every(w=>s.toLowerCase().includes(w));
   if(!q){VIEW_NAMES.slice(0,8).forEach(([h,n])=>add('Go to',n,'',()=>location.hash=h));return out}
   VIEW_NAMES.filter(([,n])=>hit(n)).forEach(([h,n])=>add('Go to',n,'',()=>location.hash=h));
+  if(window.ezFindHits)ezFindHits(q).forEach(x=>{if(!out.some(o=>o.label===x.t))add(x.kind==='Page'?'Go to':x.kind,x.t,'',()=>ACT.ezrun(x.r.id))});
   if(hit('new prescription rx'))add('Action','New prescription','Alt+N',()=>location.hash='new-rx');
   if(hit('add patient new'))add('Action','Add a patient','',()=>ACT.patient());
   if(hit('scan barcode'))add('Action','Scan a barcode','F2',()=>ACT.scan());

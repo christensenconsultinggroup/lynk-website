@@ -111,11 +111,12 @@ ACT.labquick=code=>{const p=P(curPt);orderLabs(p.id,[code])};
 /* ---------- quick find ---------- */
 let qkSel=0;
 function qkDraw(){const q=$('qk-in').value.toLowerCase().trim();const ps=list('patients').filter(p=>!q||[pname(p),pfull(p),p.hin,p.phone,p.dob].join(' ').toLowerCase().includes(q)).sort((a,b)=>pname(a).localeCompare(pname(b))).slice(0,12);qkSel=Math.min(qkSel,Math.max(0,ps.length-1));
-  $('qk-list').innerHTML=ps.map((p,i)=>`<li role="option" data-id="${esc(p.id)}" aria-selected="${i===qkSel}"><b>${esc(pname(p))}</b> <span class="k">${esc(ptLine(p))}</span></li>`).join('')||'<li class="empty">No match. <button class="btn sm" data-a="ptnew">+ New patient</button></li>';return ps}
+  const ez=q&&window.ezFindHits?ezFindHits(q):[];
+  $('qk-list').innerHTML=(ps.map((p,i)=>`<li role="option" data-id="${esc(p.id)}" aria-selected="${i===qkSel}"><b>${esc(pname(p))}</b> <span class="k">${esc(ptLine(p))}</span></li>`).join('')||(ez.length?'':'<li class="empty">No match. <button class="btn sm" data-a="ptnew">+ New patient</button></li>'))+ez.map((x,i)=>`<li role="option" data-ezr="${esc(x.r.id)}" aria-selected="${!ps.length&&i===0}"><b>${esc(x.t)}</b> <span class="k">${esc(x.kind)}</span></li>`).join('');return ps}
 ACT.qk=()=>{$('qk-in').value='';qkSel=0;qkDraw();$('dlg-qk').showModal();$('qk-in').focus()};
 $('qk-in').addEventListener('input',()=>{qkSel=0;qkDraw()});
-$('qk-in').addEventListener('keydown',e=>{const ps=qkDraw();if(e.key==='ArrowDown'){qkSel=Math.min(qkSel+1,ps.length-1);qkDraw();e.preventDefault()}if(e.key==='ArrowUp'){qkSel=Math.max(qkSel-1,0);qkDraw();e.preventDefault()}if(e.key==='Enter'&&ps[qkSel]){$('dlg-qk').close();ACT.chart(ps[qkSel].id)}});
-$('qk-list').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(li){$('dlg-qk').close();ACT.chart(li.dataset.id)}});
+$('qk-in').addEventListener('keydown',e=>{const ps=qkDraw();if(e.key==='ArrowDown'){qkSel=Math.min(qkSel+1,ps.length-1);qkDraw();e.preventDefault()}if(e.key==='ArrowUp'){qkSel=Math.max(qkSel-1,0);qkDraw();e.preventDefault()}if(e.key==='Enter'&&ps[qkSel]){$('dlg-qk').close();ACT.chart(ps[qkSel].id)}else if(e.key==='Enter'){const z=$('qk-list').querySelector('[data-ezr]');if(z){$('dlg-qk').close();ACT.ezrun(z.dataset.ezr)}}});
+$('qk-list').addEventListener('click',e=>{const z=e.target.closest('li[data-ezr]');if(z){$('dlg-qk').close();ACT.ezrun(z.dataset.ezr);return}const li=e.target.closest('li[data-id]');if(li){$('dlg-qk').close();ACT.chart(li.dataset.id)}});
 $('hd-search').addEventListener('click',()=>ACT.qk());
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ACT.qk()}});
 

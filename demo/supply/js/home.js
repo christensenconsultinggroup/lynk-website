@@ -73,6 +73,7 @@ ACT.sample=async()=>{if(list('items').length&&!await ask('Load sample data?','Sa
 /* ---------- quick find (Ctrl+K): items, lots, orders, customers, suppliers ---------- */
 let qkSel=0;
 function qkHits(){const q=$('qk-in').value.toLowerCase().trim(),m=s=>!q||s.toLowerCase().includes(q),out=[];
+  if(q&&window.ezFindHits)for(const x of ezFindHits(q))out.push({a:'ezrun',id:x.r.id,t:x.t,k:x.kind});
   for(const i of list('items'))if(m([iname(i),i.sku,i.gtin,i.din,i.ndc,i.mfr].join(' ')))out.push({a:'itemview',id:i.id,t:iname(i),k:'Item · '+(i.sku||'')});
   if(q){for(const l of list('lots'))if(m([l.no,iname(IT(l.itemId))].join(' ')))out.push({a:'lotview',id:l.id,t:'Lot '+l.no,k:iname(IT(l.itemId))+' · exp '+(l.exp||'')});
     for(const p of list('pos'))if(m([p.no,(SUP(p.supplierId)||{}).name||''].join(' ')))out.push({a:'poopen',id:p.id,t:p.no,k:'Purchase order · '+((SUP(p.supplierId)||{}).name||'')});
